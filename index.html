@@ -9,7 +9,8 @@
 <meta property="og:description" content="Planificamos, medimos y sostenemos la mejora de operaciones que atienden a muchas personas.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="sigma-vino.png">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=2">
+<link rel="shortcut icon" type="image/png" href="favicon.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +45,7 @@
   --sans:"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{font-family:var(--sans);color:var(--text);background:var(--bg);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -72,12 +73,13 @@ section{padding:104px 0}
 /* Encabezado */
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
 header.scrolled{border-bottom-color:var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:44px;height:auto}
+.nav{display:flex;align-items:center;justify-content:space-between;height:92px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img{width:62px;height:auto}
+footer .brand img{width:44px}
 .brand-name{display:flex;flex-direction:column;line-height:1.05}
-.brand-name strong{font-weight:600;font-size:1.06rem;color:var(--vino);letter-spacing:-.01em}
-.brand-name span{font-size:.62rem;letter-spacing:.32em;color:var(--muted);margin-top:4px}
+.brand-name strong{font-weight:600;font-size:1.38rem;color:var(--vino);letter-spacing:-.01em}
+.brand-name span{font-size:.72rem;letter-spacing:.34em;color:var(--muted);margin-top:4px}
 .nav-links{display:flex;align-items:center;gap:30px;list-style:none}
 .nav-links a{text-decoration:none;font-size:.93rem;font-weight:500;color:var(--text)}
 .nav-links a:hover{color:var(--vino)}
@@ -205,7 +207,7 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
 }
 @media (max-width:860px){
   section{padding:76px 0}
-  .nav-links{position:fixed;inset:76px 0 auto 0;background:#fff;flex-direction:column;align-items:flex-start;gap:0;padding:8px 28px 24px;border-bottom:1px solid var(--line);display:none}
+  .nav-links{position:fixed;inset:92px 0 auto 0;background:#fff;flex-direction:column;align-items:flex-start;gap:0;padding:8px 28px 24px;border-bottom:1px solid var(--line);display:none}
   .nav-links.open{display:flex}
   .nav-links li{width:100%}
   .nav-links a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -227,6 +229,8 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
   .person{grid-template-columns:1fr}
   .person img{height:300px;object-position:center 20%}
   .hero-stat b{min-width:96px;font-size:1.8rem}
+  .brand img{width:50px}
+  .brand-name strong{font-size:1.18rem}
 }
 </style>
 </head>
@@ -235,15 +239,15 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
 <header id="top">
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="Monzón & Moreira Consulting, inicio">
-      <img src="sigma-vino-sm.png" alt="" width="44" height="38">
+      <img src="sigma-vino-sm.png" alt="" width="62" height="54">
       <span class="brand-name"><strong>Monzón &amp; Moreira</strong><span>CONSULTING</span></span>
     </a>
     <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span></button>
     <ul class="nav-links" id="menu">
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#sectores">Sectores</a></li>
-      <li><a href="#resultados">Resultados</a></li>
       <li><a href="#metodo">Método</a></li>
+      <li><a href="#resultados">Resultados</a></li>
       <li><a href="#equipo">Equipo</a></li>
       <li><a class="btn btn-primary" href="#contacto">Conversemos</a></li>
     </ul>
@@ -432,8 +436,41 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
   </div>
 </section>
 
+<!-- MÉTODO -->
+<section id="metodo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Cómo trabajamos</span>
+      <h2>Del diagnóstico a una mejora que se sostiene</h2>
+      <p class="lead">Cada fase termina con un entregable concreto y un resultado medible antes de pasar a la siguiente.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <h3>Diagnosticar</h3>
+        <p>Revisamos procesos, calidad, capacidad e indicadores sin calificar a su equipo. Entregamos hallazgos priorizados por impacto.</p>
+        <span class="time">3 a 6 semanas</span>
+      </div>
+      <div class="step reveal">
+        <h3>Diseñar</h3>
+        <p>Definimos estándares, glosario de KPI, modelo de planificación y una hoja de ruta de 90 días con responsables.</p>
+        <span class="time">Hoja de ruta de 90 días</span>
+      </div>
+      <div class="step reveal">
+        <h3>Implementar</h3>
+        <p>Acompañamos la puesta en marcha: herramientas, tableros, capacitación de líderes y gobierno del proyecto.</p>
+        <span class="time">Según alcance</span>
+      </div>
+      <div class="step reveal">
+        <h3>Sostener</h3>
+        <p>Auditorías, calibraciones y revisiones periódicas para que la mejora no dependa de nosotros ni de esfuerzos heroicos.</p>
+        <span class="time">Seguimiento mensual</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- RESULTADOS -->
-<section id="resultados">
+<section id="resultados" class="alt">
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Resultados</span>
@@ -473,39 +510,6 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
       </div>
     </div>
     <p class="note reveal">Las cifras corresponden a resultados de los socios en roles previos dentro de organizaciones globales. Por confidencialidad, no se mencionan los nombres de los clientes.</p>
-  </div>
-</section>
-
-<!-- MÉTODO -->
-<section id="metodo" class="alt">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Cómo trabajamos</span>
-      <h2>Del diagnóstico a una mejora que se sostiene</h2>
-      <p class="lead">Cada fase termina con un entregable concreto y un resultado medible antes de pasar a la siguiente.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal">
-        <h3>Diagnosticar</h3>
-        <p>Revisamos procesos, calidad, capacidad e indicadores sin calificar a su equipo. Entregamos hallazgos priorizados por impacto.</p>
-        <span class="time">3 a 6 semanas</span>
-      </div>
-      <div class="step reveal">
-        <h3>Diseñar</h3>
-        <p>Definimos estándares, glosario de KPI, modelo de planificación y una hoja de ruta de 90 días con responsables.</p>
-        <span class="time">Hoja de ruta de 90 días</span>
-      </div>
-      <div class="step reveal">
-        <h3>Implementar</h3>
-        <p>Acompañamos la puesta en marcha: herramientas, tableros, capacitación de líderes y gobierno del proyecto.</p>
-        <span class="time">Según alcance</span>
-      </div>
-      <div class="step reveal">
-        <h3>Sostener</h3>
-        <p>Auditorías, calibraciones y revisiones periódicas para que la mejora no dependa de nosotros ni de esfuerzos heroicos.</p>
-        <span class="time">Seguimiento mensual</span>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -549,7 +553,7 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
     </div>
     <div class="trajectory reveal">
       <strong>Trayectoria en</strong>
-      <span>TELUS Digital</span><span>Teleperformance</span><span>Conduent</span><span>Xerox</span>
+      <span>TELUS Digital</span><span>Teleperformance</span><span>Conduent</span><span>Xerox</span><span>Plástico Industrial, S.A.</span>
     </div>
   </div>
 </section>
