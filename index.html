@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monzón &amp; Moreira Consulting | Operaciones, calidad e indicadores</title>
+<meta name="description" content="Consultoría en Guatemala para planificar mejor, operar con calidad constante y demostrar resultados con indicadores. Diagnóstico operativo, WFM, calidad y auditoría, Lean Six Sigma y PMO de transformación.">
+<meta property="og:title" content="Monzón &amp; Moreira Consulting">
+<meta property="og:description" content="Planificamos, medimos y sostenemos la mejora de operaciones que atienden a muchas personas.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/sigma-vino.png">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+
+<!-- Google Analytics: reemplace G-XXXXXXXXXX por el ID nuevo de la firma y quite los comentarios
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+-->
+
+<style>
+:root{
+  --bg:#FFFFFF;
+  --bg-alt:#F6F5F3;
+  --ink:#1E1A1B;
+  --text:#3D3739;
+  --muted:#6B6466;
+  --line:#E7E3E1;
+  --vino:#5A1E2D;
+  --vino-dark:#43151F;
+  --vino-tint:#F5EEEF;
+  --oro:#9A7224;
+  --oro-light:#D9B25F;
+  --radius:14px;
+  --max:1180px;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --sans:"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--sans);color:var(--text);background:var(--bg);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+h1,h2,h3{color:var(--ink);font-weight:500;line-height:1.15}
+h1,h2{font-family:var(--serif);letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,5vw,3.75rem)}
+h2{font-size:clamp(1.9rem,3.4vw,2.7rem)}
+h3{font-size:1.12rem;font-weight:600;letter-spacing:-.005em}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--vino)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--oro)}
+.lead{font-size:1.15rem;color:var(--muted);max-width:640px}
+section{padding:104px 0}
+.section-head{max-width:720px;margin-bottom:56px}
+.section-head h2{margin:16px 0 16px}
+.alt{background:var(--bg-alt)}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn-primary{background:var(--vino);color:#fff}
+.btn-primary:hover{background:var(--vino-dark);transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--line);color:var(--ink);background:#fff}
+.btn-ghost:hover{border-color:var(--vino);color:var(--vino)}
+
+/* Encabezado */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:44px;height:auto}
+.brand-name{display:flex;flex-direction:column;line-height:1.05}
+.brand-name strong{font-weight:600;font-size:1.06rem;color:var(--vino);letter-spacing:-.01em}
+.brand-name span{font-size:.62rem;letter-spacing:.32em;color:var(--muted);margin-top:4px}
+.nav-links{display:flex;align-items:center;gap:30px;list-style:none}
+.nav-links a{text-decoration:none;font-size:.93rem;font-weight:500;color:var(--text)}
+.nav-links a:hover{color:var(--vino)}
+.nav-links .btn{padding:10px 20px;color:#fff}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;width:42px;height:42px;align-items:center;justify-content:center}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:22px;height:2px;background:var(--ink);position:relative;content:"";transition:.2s}
+.menu-btn span::before{position:absolute;top:-7px}
+.menu-btn span::after{position:absolute;top:7px}
+
+/* Hero */
+.hero{padding:72px 0 96px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
+.hero h1{margin:22px 0 24px}
+.hero h1 em{font-style:italic;color:var(--vino)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero-visual{position:relative}
+.hero-card{background:var(--bg-alt);border-radius:24px;padding:36px 34px 30px;position:relative}
+.hero-card .mark{width:132px;margin-bottom:28px}
+.hero-stats{display:grid;gap:18px}
+.hero-stat{display:flex;align-items:baseline;gap:16px;padding-top:18px;border-top:1px solid var(--line)}
+.hero-stat b{font-family:var(--serif);font-weight:500;font-size:2.1rem;color:var(--vino);min-width:118px;line-height:1}
+.hero-stat span{font-size:.93rem;color:var(--muted);line-height:1.4}
+
+/* Problema */
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.problem{padding:30px 0 0;border-top:2px solid var(--vino)}
+.problem .num{font-family:var(--serif);color:var(--oro);font-size:1.1rem;margin-bottom:12px;display:block}
+.problem p{color:var(--muted);margin-top:10px;font-size:.98rem}
+
+/* Servicios */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.service{background:#fff;padding:32px 26px 34px;transition:background .25s}
+.service:hover{background:var(--vino-tint)}
+.service .idx{font-size:.78rem;font-weight:600;letter-spacing:.12em;color:var(--oro);display:block;margin-bottom:20px}
+.service p{font-size:.94rem;color:var(--muted);margin-top:10px}
+.service.entry{background:var(--vino);}
+.service.entry h3{color:#fff}
+.service.entry p{color:rgba(255,255,255,.8)}
+.service.entry .idx{color:var(--oro-light)}
+.service.entry:hover{background:var(--vino-dark)}
+
+/* Sectores */
+.tabs{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:start}
+.tab-list{display:flex;flex-direction:column;gap:4px}
+.tab{all:unset;cursor:pointer;padding:16px 20px;border-radius:12px;font-weight:500;color:var(--muted);display:flex;justify-content:space-between;align-items:center;transition:background .2s,color .2s}
+.tab::after{content:"→";opacity:0;transition:opacity .2s}
+.tab:hover{color:var(--ink);background:#fff}
+.tab[aria-selected="true"]{background:#fff;color:var(--vino);box-shadow:0 1px 0 var(--line),0 0 0 1px var(--line)}
+.tab[aria-selected="true"]::after{opacity:1}
+.tab:focus-visible{outline:2px solid var(--vino);outline-offset:2px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:44px}
+.panel[hidden]{display:none}
+.panel h3{font-family:var(--serif);font-weight:500;font-size:1.75rem;margin-bottom:8px}
+.panel .scope{color:var(--muted);margin-bottom:30px}
+.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.panel-grid h4{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oro);margin-bottom:8px}
+.panel-grid p{font-size:.97rem}
+.entry-product{margin-top:32px;padding:20px 24px;background:var(--vino-tint);border-radius:12px;display:flex;gap:16px;align-items:flex-start}
+.entry-product .tag{flex-shrink:0;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--vino);color:#fff;padding:5px 10px;border-radius:999px;margin-top:3px}
+.entry-product p{color:var(--ink);font-size:.97rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{font-size:.8rem;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+
+/* Resultados */
+.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.result{border:1px solid var(--line);border-radius:var(--radius);padding:32px 30px;background:#fff}
+.result b{display:block;font-family:var(--serif);font-weight:500;font-size:2.9rem;line-height:1;color:var(--vino);margin-bottom:16px}
+.result b small{font-size:1.4rem;color:var(--oro)}
+.result p{font-size:.96rem}
+.result .who{display:block;margin-top:16px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.note{margin-top:28px;font-size:.88rem;color:var(--muted);max-width:760px}
+
+/* Método */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:step}
+.step{position:relative;padding-top:56px}
+.step::before{counter-increment:step;content:"0" counter(step);position:absolute;top:0;left:0;font-family:var(--serif);font-size:1.15rem;color:var(--vino);width:40px;height:40px;border:1px solid var(--vino);border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;z-index:1}
+.step::after{content:"";position:absolute;top:20px;left:40px;right:-28px;height:1px;background:var(--line)}
+.step:last-child::after{display:none}
+.step p{color:var(--muted);font-size:.95rem;margin-top:10px}
+.step .time{display:inline-block;margin-top:14px;font-size:.78rem;font-weight:600;color:var(--oro);letter-spacing:.04em}
+
+/* Equipo */
+.team{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.person{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:200px 1fr}
+.person img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15)}
+.person-body{padding:30px 30px 28px}
+.person .role{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--vino);margin:6px 0 14px}
+.person h3{font-family:var(--serif);font-weight:500;font-size:1.6rem}
+.person p{font-size:.94rem;color:var(--muted)}
+.creds{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:6px}
+.creds li{font-size:.86rem;padding-left:18px;position:relative;color:var(--text)}
+.creds li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--oro)}
+.person .li{display:inline-flex;margin-top:18px;font-size:.88rem;font-weight:600;color:var(--vino);text-decoration:none}
+.person .li:hover{text-decoration:underline}
+.trajectory{margin-top:48px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;color:var(--muted);font-size:.9rem}
+.trajectory strong{font-weight:600;color:var(--ink);font-size:1rem}
+
+/* Contacto */
+.contact{background:var(--vino);color:#fff;border-radius:28px;padding:72px 64px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;position:relative;overflow:hidden}
+.contact h2{color:#fff}
+.contact .eyebrow{color:var(--oro-light)}
+.contact p{color:rgba(255,255,255,.8);margin-top:18px;max-width:520px}
+.contact-actions{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+.contact-actions a{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border:1px solid rgba(255,255,255,.25);border-radius:14px;text-decoration:none;color:#fff;font-weight:500;transition:background .2s,border-color .2s}
+.contact-actions a:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5)}
+.contact-actions small{display:block;font-size:.8rem;color:rgba(255,255,255,.65);font-weight:400}
+
+/* Pie */
+footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;font-size:.88rem;color:var(--muted)}
+
+/* Animación de entrada */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* Responsive */
+@media (max-width:1024px){
+  .services{grid-template-columns:repeat(2,1fr)}
+  .team{grid-template-columns:1fr}
+  .tabs{grid-template-columns:1fr}
+  .tab-list{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  .tab{white-space:nowrap}
+  .tab::after{display:none}
+}
+@media (max-width:860px){
+  section{padding:76px 0}
+  .nav-links{position:fixed;inset:76px 0 auto 0;background:#fff;flex-direction:column;align-items:flex-start;gap:0;padding:8px 28px 24px;border-bottom:1px solid var(--line);display:none}
+  .nav-links.open{display:flex}
+  .nav-links li{width:100%}
+  .nav-links a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  .nav-links .btn{margin-top:16px;display:inline-flex;border:0;padding:12px 22px}
+  .menu-btn{display:inline-flex}
+  .hero{padding:40px 0 72px}
+  .hero-grid,.contact{grid-template-columns:1fr}
+  .problem-grid,.results-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .step::after{display:none}
+  .panel{padding:30px 24px}
+  .panel-grid{grid-template-columns:1fr}
+  .contact{padding:48px 28px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .services,.steps{grid-template-columns:1fr}
+  .person{grid-template-columns:1fr}
+  .person img{height:300px;object-position:center 20%}
+  .hero-stat b{min-width:96px;font-size:1.8rem}
+}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Monzón & Moreira Consulting, inicio">
+      <img src="assets/sigma-vino-sm.png" alt="" width="44" height="38">
+      <span class="brand-name"><strong>Monzón &amp; Moreira</strong><span>CONSULTING</span></span>
+    </a>
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span></button>
+    <ul class="nav-links" id="menu">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#sectores">Sectores</a></li>
+      <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#metodo">Método</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+      <li><a class="btn btn-primary" href="#contacto">Conversemos</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<!-- INICIO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Consultoría en operaciones, calidad e indicadores</span>
+      <h1>Operaciones que se planifican, se miden y <em>se sostienen.</em></h1>
+      <p class="lead">Ayudamos a organizaciones que atienden a muchas personas a planificar mejor, operar con calidad constante y demostrar sus resultados con indicadores.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#contacto">Agende un diagnóstico</a>
+        <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-card">
+        <img class="mark" src="assets/sigma-vino.png" alt="Símbolo de Monzón & Moreira Consulting" width="132" height="115">
+        <div class="hero-stats">
+          <div class="hero-stat"><b>27+</b><span>años de experiencia combinada en operaciones globales y transformación</span></div>
+          <div class="hero-stat"><b>3</b><span>regiones atendidas en nuestra trayectoria: LATAM, EMEA y APAC</span></div>
+          <div class="hero-stat"><b>8</b><span>servicios que empiezan con un diagnóstico y una hoja de ruta de 90 días</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">El punto de partida</span>
+      <h2>La mayoría de las operaciones no tiene un problema de esfuerzo. Tiene un problema de sistema.</h2>
+    </div>
+    <div class="problem-grid">
+      <div class="problem reveal">
+        <span class="num">01</span>
+        <h3>Crecieron más rápido que sus procesos</h3>
+        <p>Cada área o sede trabaja a su manera, y los clientes o la casa matriz piden niveles de servicio, reportes y auditorías que hoy cuesta sostener.</p>
+      </div>
+      <div class="problem reveal">
+        <span class="num">02</span>
+        <h3>Metas sin una forma clara de medirlas</h3>
+        <p>Hay objetivos de servicio, productividad o ahorro, pero no un glosario de indicadores ni una planificación que conecte la demanda con el personal.</p>
+      </div>
+      <div class="problem reveal">
+        <span class="num">03</span>
+        <h3>Las quejas llegan sin datos</h3>
+        <p>Los problemas suben a la gerencia sin información para atacar la causa, y las correcciones dependen del esfuerzo de unas pocas personas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Servicios</span>
+      <h2>Ocho servicios, una misma disciplina</h2>
+      <p class="lead">Todo empieza con un diagnóstico. A partir de lo que encontramos, proponemos solo los servicios que su operación necesita.</p>
+    </div>
+    <div class="services reveal">
+      <article class="service entry">
+        <span class="idx">01 · PUERTA DE ENTRADA</span>
+        <h3>Diagnóstico operativo</h3>
+        <p>Evaluación sin calificación de procesos, calidad, capacidad e indicadores, con una hoja de ruta de 90 días.</p>
+      </article>
+      <article class="service">
+        <span class="idx">02</span>
+        <h3>Planificación y capacidad</h3>
+        <p>Pronóstico de demanda, cálculo de personal, horarios y gestión intradía (WFM).</p>
+      </article>
+      <article class="service">
+        <span class="idx">03</span>
+        <h3>Calidad y auditoría</h3>
+        <p>Estándares, auditorías internas, calibración y planes de acción a 30, 60 y 90 días.</p>
+      </article>
+      <article class="service">
+        <span class="idx">04</span>
+        <h3>Mejora de procesos</h3>
+        <p>Lean Six Sigma: mapeo, análisis de causa raíz, rediseño y controles.</p>
+      </article>
+      <article class="service">
+        <span class="idx">05</span>
+        <h3>Indicadores y experiencia del cliente</h3>
+        <p>Glosario de KPI, tableros, CSAT y NPS, y revisiones trimestrales de negocio (QBR).</p>
+      </article>
+      <article class="service">
+        <span class="idx">06</span>
+        <h3>PMO de transformación</h3>
+        <p>Gobierno de programas, gestión de riesgos y dependencias, y casos de negocio.</p>
+      </article>
+      <article class="service">
+        <span class="idx">07</span>
+        <h3>Formación y competencias</h3>
+        <p>Programas para supervisores, coaching y evaluación de conocimientos.</p>
+      </article>
+      <article class="service">
+        <span class="idx">08</span>
+        <h3>Contratos de outsourcing</h3>
+        <p>SOW, acuerdos de nivel de servicio (SLA), seguimiento de proveedores y QBR.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SECTORES -->
+<section id="sectores" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Sectores</span>
+      <h2>Dónde aportamos más valor</h2>
+      <p class="lead">Trabajamos con organizaciones donde el volumen de personas atendidas hace que la planificación y la calidad definan el resultado.</p>
+    </div>
+    <div class="tabs reveal">
+      <div class="tab-list" role="tablist" aria-label="Sectores">
+        <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Contact centers y BPO</button>
+        <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Banca, seguros y financieras</button>
+        <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Servicios compartidos</button>
+        <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Gobierno y cooperación</button>
+        <button class="tab" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Atención al cliente intensiva</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+        <h3>Contact centers y BPO</h3>
+        <p class="scope">BPO medianos, nearshore y locales, y los call centers propios de las empresas.</p>
+        <div class="panel-grid">
+          <div><h4>El reto</h4><p>Crecieron más rápido que sus procesos. Sus clientes exigen niveles de servicio, reportes y auditorías, pero no tienen un equipo dedicado de WFM ni de calidad.</p></div>
+          <div><h4>Lo que aportamos</h4><p>La planificación, la calidad y la gestión de cuentas de un operador global, sin el costo de armar un centro de expertos propio.</p></div>
+        </div>
+        <div class="entry-product"><span class="tag">Inicio</span><p>Diagnóstico operativo de 3 a 4 semanas sobre una o dos cuentas.</p></div>
+        <div class="chips"><span class="chip">Diagnóstico</span><span class="chip">Planificación</span><span class="chip">Calidad y auditoría</span><span class="chip">Indicadores</span><span class="chip">Formación</span></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <h3>Banca, seguros y financieras</h3>
+        <p class="scope">Bancos, aseguradoras, cooperativas, financieras y empresas de cobranza, con sus call centers, áreas de cobros y back office.</p>
+        <div class="panel-grid">
+          <div><h4>El reto</h4><p>Metas de recuperación y atención sin una planificación por franja horaria, presión regulatoria por calidad y trazabilidad, y proveedores de outsourcing difíciles de medir.</p></div>
+          <div><h4>Lo que aportamos</h4><p>Conectamos la operación con el riesgo y las finanzas: más recuperación y mejor servicio por quetzal invertido, con procesos documentados que resisten una auditoría.</p></div>
+        </div>
+        <div class="entry-product"><span class="tag">Inicio</span><p>Diagnóstico de cobranza y atención, con línea base de productividad, capacidad y calidad.</p></div>
+        <div class="chips"><span class="chip">Planificación</span><span class="chip">Calidad y auditoría</span><span class="chip">Mejora de procesos</span><span class="chip">Indicadores</span><span class="chip">Contratos de outsourcing</span></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <h3>Centros de servicios compartidos</h3>
+        <p class="scope">Centros de finanzas y contabilidad, nómina, recursos humanos, compras y soporte de empresas regionales o multinacionales con sede en Guatemala.</p>
+        <div class="panel-grid">
+          <div><h4>El reto</h4><p>Procesos distintos por país o por área, un volumen de tareas difícil de planificar y una casa matriz que pide ahorros y métricas comparables.</p></div>
+          <div><h4>Lo que aportamos</h4><p>Estandarizamos cómo trabaja el centro, medimos su capacidad real y convertimos las mejoras en ahorros que se pueden demostrar a la casa matriz.</p></div>
+        </div>
+        <div class="entry-product"><span class="tag">Inicio</span><p>Diagnóstico de procesos de un área, por ejemplo cuentas por pagar o nómina, con tiempos, pasos y capacidad.</p></div>
+        <div class="chips"><span class="chip">Diagnóstico</span><span class="chip">Planificación</span><span class="chip">Mejora de procesos</span><span class="chip">Indicadores</span><span class="chip">PMO de transformación</span></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+        <h3>Gobierno y cooperación internacional</h3>
+        <p class="scope">Instituciones con atención ciudadana, programas de modernización del Estado y organismos de cooperación internacional.</p>
+        <div class="panel-grid">
+          <div><h4>El reto</h4><p>Alta demanda ciudadana con recursos limitados, metas de modernización y satisfacción sin una forma clara de medirlas, y muchas instituciones y plazos que coordinar.</p></div>
+          <div><h4>Lo que aportamos</h4><p>Llevamos a la atención ciudadana la disciplina de los mejores centros de contacto: trámites más simples, equipos bien dimensionados y resultados que se pueden reportar.</p></div>
+        </div>
+        <div class="entry-product"><span class="tag">Inicio</span><p>Diagnóstico de atención ciudadana de 4 a 6 semanas.</p></div>
+        <div class="chips"><span class="chip">Diagnóstico</span><span class="chip">Planificación</span><span class="chip">Mejora de procesos</span><span class="chip">Indicadores</span><span class="chip">PMO de transformación</span></div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
+        <h3>Empresas con atención al cliente intensiva</h3>
+        <p class="scope">Telecomunicaciones, retail y comercio electrónico, salud privada, turismo y viajes, y logística.</p>
+        <div class="panel-grid">
+          <div><h4>El reto</h4><p>Varios canales (teléfono, WhatsApp, chat, redes) sin un modelo común, picos de temporada y quejas que llegan a la gerencia sin datos para atacar la causa.</p></div>
+          <div><h4>Lo que aportamos</h4><p>Ordenamos la atención como un centro de contacto profesional: capacidad para los picos, calidad constante en todos los canales e indicadores que explican por qué se queja el cliente.</p></div>
+        </div>
+        <div class="entry-product"><span class="tag">Inicio</span><p>Diagnóstico de experiencia del cliente, con mapa de canales, capacidad y causas principales de queja.</p></div>
+        <div class="chips"><span class="chip">Diagnóstico</span><span class="chip">Planificación</span><span class="chip">Calidad y auditoría</span><span class="chip">Indicadores</span><span class="chip">Contratos de outsourcing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<section id="resultados">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Resultados</span>
+      <h2>Lo que hemos logrado en operaciones globales</h2>
+      <p class="lead">Resultados medidos en nuestra trayectoria liderando operaciones, calidad y transformación para organizaciones internacionales.</p>
+    </div>
+    <div class="results-grid">
+      <div class="result reveal">
+        <b>+39 <small>pts</small></b>
+        <p>Mejora promedio de tres cuentas empresariales entre la primera y la última auditoría. Una pasó de 54% a 100%.</p>
+        <span class="who">Calidad y auditoría</span>
+      </div>
+      <div class="result reveal">
+        <b>30–35<small>%</small></b>
+        <p>Crecimiento anual de cuentas empresariales, con responsabilidad de P&amp;L, margen y contratos.</p>
+        <span class="who">Gestión de cuentas</span>
+      </div>
+      <div class="result reveal">
+        <b>8→100<small>%</small></b>
+        <p>Cierre de acciones correctivas en una cuenta, con una cadencia de seguimiento a 30, 60 y 90 días.</p>
+        <span class="who">Mejora continua</span>
+      </div>
+      <div class="result reveal">
+        <b>350<small>+</small></b>
+        <p>Personas en portafolios liderados, incluida una cuenta de finanzas y nómina de más de 300 FTE.</p>
+        <span class="who">Operaciones</span>
+      </div>
+      <div class="result reveal">
+        <b>13 <small>+ 9</small></b>
+        <p>Procedimientos (SOP) y herramientas estándar que unificaron un mismo método en Europa, Filipinas y Guatemala.</p>
+        <span class="who">Estandarización</span>
+      </div>
+      <div class="result reveal">
+        <b>58</b>
+        <p>Iniciativas de mejora cerradas en un año, cerca del 90% dentro del plazo.</p>
+        <span class="who">Excelencia de procesos</span>
+      </div>
+    </div>
+    <p class="note reveal">Las cifras corresponden a resultados de los socios en roles previos dentro de organizaciones globales. Por confidencialidad, no se mencionan los nombres de los clientes.</p>
+  </div>
+</section>
+
+<!-- MÉTODO -->
+<section id="metodo" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Cómo trabajamos</span>
+      <h2>Del diagnóstico a una mejora que se sostiene</h2>
+      <p class="lead">Cada fase termina con un entregable concreto y un resultado medible antes de pasar a la siguiente.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <h3>Diagnosticar</h3>
+        <p>Revisamos procesos, calidad, capacidad e indicadores sin calificar a su equipo. Entregamos hallazgos priorizados por impacto.</p>
+        <span class="time">3 a 6 semanas</span>
+      </div>
+      <div class="step reveal">
+        <h3>Diseñar</h3>
+        <p>Definimos estándares, glosario de KPI, modelo de planificación y una hoja de ruta de 90 días con responsables.</p>
+        <span class="time">Hoja de ruta de 90 días</span>
+      </div>
+      <div class="step reveal">
+        <h3>Implementar</h3>
+        <p>Acompañamos la puesta en marcha: herramientas, tableros, capacitación de líderes y gobierno del proyecto.</p>
+        <span class="time">Según alcance</span>
+      </div>
+      <div class="step reveal">
+        <h3>Sostener</h3>
+        <p>Auditorías, calibraciones y revisiones periódicas para que la mejora no dependa de nosotros ni de esfuerzos heroicos.</p>
+        <span class="time">Seguimiento mensual</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section id="equipo">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Equipo</span>
+      <h2>Dos socios, dos especialidades que se complementan</h2>
+      <p class="lead">Juntamos la visión de operaciones, clientes y transformación con la disciplina de calidad, procesos y capacitación.</p>
+    </div>
+    <div class="team">
+      <article class="person reveal">
+        <img src="assets/alejandro-monzon.jpg" alt="Alejandro Monzón">
+        <div class="person-body">
+          <h3>Alejandro Monzón</h3>
+          <div class="role">Socio · Operaciones y transformación</div>
+          <p>Más de 17 años en BPO, customer success, servicios financieros y viajes corporativos. Ha liderado portafolios de más de 350 FTE con P&amp;L y contratos, y programas globales de transformación.</p>
+          <ul class="creds">
+            <li>Six Sigma Green Belt</li>
+            <li>Scrum Master certificado</li>
+            <li>Maestría en Finanzas Internacionales, EADE</li>
+          </ul>
+          <a class="li" href="https://www.linkedin.com/in/oscar-monzon-pineda" target="_blank" rel="noopener">LinkedIn →</a>
+        </div>
+      </article>
+      <article class="person reveal">
+        <img src="assets/guillermo-moreira.jpg" alt="Guillermo Moreira">
+        <div class="person-body">
+          <h3>Guillermo Moreira</h3>
+          <div class="role">Socio · Calidad y excelencia de procesos</div>
+          <p>Más de 10 años en operaciones globales en LATAM, EMEA y APAC. Ha dirigido programas de auditoría, estándares, planificación de personal (WFM), evaluación de competencias y automatización.</p>
+          <ul class="creds">
+            <li>COPC Certified CX Implementation Leader</li>
+            <li>Diplomado en Gestión de Proyectos, ESI</li>
+            <li>Serie PRINCE2 de gestión de proyectos</li>
+          </ul>
+          <a class="li" href="https://www.linkedin.com/in/guillermo-moreira/" target="_blank" rel="noopener">LinkedIn →</a>
+        </div>
+      </article>
+    </div>
+    <div class="trajectory reveal">
+      <strong>Trayectoria en</strong>
+      <span>TELUS Digital</span><span>Teleperformance</span><span>Conduent</span><span>Xerox</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" style="padding-top:0;padding-bottom:0">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div>
+        <span class="eyebrow">Conversemos</span>
+        <h2>Cuéntenos dónde se está frenando su operación.</h2>
+        <p>En una primera conversación de 30 minutos entendemos su situación y le decimos con honestidad si un diagnóstico tiene sentido.</p>
+      </div>
+      <div class="contact-actions">
+        <a href="https://wa.me/50247684580?text=Hola%2C%20me%20interesa%20conversar%20sobre%20un%20diagn%C3%B3stico%20operativo." target="_blank" rel="noopener">
+          <span>WhatsApp<small>+502 4768-4580</small></span><span>→</span></a>
+        <a href="mailto:amonzon.p@gmail.com?subject=Consulta%20-%20Monz%C3%B3n%20%26%20Moreira%20Consulting">
+          <span>Correo<small>amonzon.p@gmail.com</small></span><span>→</span></a>
+        <a href="https://www.linkedin.com/in/oscar-monzon-pineda" target="_blank" rel="noopener">
+          <span>LinkedIn<small>Escríbanos por mensaje directo</small></span><span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top">
+      <img src="assets/sigma-vino-sm.png" alt="" width="36" height="31">
+      <span class="brand-name"><strong>Monzón &amp; Moreira</strong><span>CONSULTING</span></span>
+    </a>
+    <span>Ciudad de Guatemala · Consultoría para Guatemala y la región</span>
+    <span>© <span id="year">2026</span> Monzón &amp; Moreira Consulting</span>
+  </div>
+</footer>
+
+<script>
+// Menú móvil
+const btn=document.querySelector('.menu-btn'), menu=document.getElementById('menu');
+btn.addEventListener('click',()=>{const o=menu.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');btn.setAttribute('aria-expanded',false)}));
+
+// Borde del encabezado al hacer scroll
+const header=document.querySelector('header');
+addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>8),{passive:true});
+
+// Pestañas de sectores
+const tabs=[...document.querySelectorAll('[role="tab"]')];
+function select(t){
+  tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>select(t));
+  t.addEventListener('keydown',e=>{
+    const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];
+    if(k){e.preventDefault();const n=tabs[(i+k+tabs.length)%tabs.length];select(n);n.focus();}
+  });
+});
+
+// Aparición suave
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
