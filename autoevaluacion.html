@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoevaluación Almenara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: formulario por pasos sobre gris claro; vino solo para acento y selección; informe con radar al final */
+:root{--bg:#f4f0e8;--surface:#ffffff;--ink:#2a1a1f;--muted:#6e6266;--line:#e4dcd0;--wine:#5c1a2b;--wine-soft:#f2e6e3;--gold:#b08a43;--band:#3d141f;--good:#2f6b4f;--display:"Space Grotesk",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1215;--surface:#271a1e;--ink:#f1ebe3;--muted:#b3a6a2;--line:#3d2a2f;--wine:#e0a3b0;--wine-soft:#3a2229;--gold:#d4b06a;--band:#2a0e16;--good:#7cc3a0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1215;--surface:#271a1e;--ink:#f1ebe3;--muted:#b3a6a2;--line:#3d2a2f;--wine:#e0a3b0;--wine-soft:#3a2229;--gold:#d4b06a;--band:#2a0e16;--good:#7cc3a0;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 64px;display:grid;gap:20px}.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--band);color:#f4f0e8;border-radius:10px;padding:18px 22px}
+.mark{display:flex;align-items:center;gap:12px}
+.mark svg{width:46px;height:34px;flex:none}
+.word{display:grid;line-height:1}.word b{font-family:var(--display);font-size:26px;font-weight:700;letter-spacing:-.01em}
+.word small{font-size:10px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;opacity:.75;margin-top:5px}
+.brand .tag{background:rgba(201,163,90,.16);color:#d9bb7c}
+.tag{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--wine);background:var(--wine-soft);padding:4px 10px;border-radius:99px}
+.progress{height:4px;background:var(--line);border-radius:4px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--wine),var(--gold));transition:width .3s}
+.steplabel{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+</style>
+<header class="brand">
+  <div class="mark"><svg viewBox="0 0 64 48" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="8" y1="40" x2="60" y2="4"><stop offset=".4" stop-color="#efe6d6"/><stop offset="1" stop-color="#c9a35a"/></linearGradient></defs><path fill="url(#lg)" fill-rule="evenodd" d="M20 13a15 15 0 1 1 0 30a15 15 0 1 1 0-30zM19 22.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z"/><path fill="url(#lg)" d="M15 14C27 7 44 3.5 61 3C50 9 42 17 34.6 26C33 20 27 14.5 15 14z"/></svg><span class="word"><b>Almenara</b><small>Consultores</small></span></div>
+  <span class="tag">Versión de prueba</span>
+</header>
+<div>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  <p class="steplabel" id="steplabel">Inicio</p>
+</div>
+
+<style>
+.intro p{margin:12px 0 0;max-width:62ch}.intro ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+.scale{display:grid;gap:6px;margin-top:16px;font-size:14px}.scale div{display:grid;grid-template-columns:28px 1fr;gap:8px}.scale b{color:var(--wine);font-variant-numeric:tabular-nums}
+.actions{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:20px}
+.btn{border:1px solid var(--wine);background:var(--wine);color:#fff;border-radius:8px;padding:10px 20px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--wine)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.err{color:#b3261e;font-size:14px;margin:12px 0 0;min-height:1em}
+</style>
+<section class="card intro" id="s-intro">
+  <h1>Autoevaluación de madurez operativa</h1>
+  <p>Responda 25 afirmaciones sobre cómo funciona hoy su organización. Al final verá su índice de madurez, un gráfico por dimensión y tres recomendaciones. Toma de 8 a 10 minutos.</p>
+  <ul><li>Procesos</li><li>KPIs y datos</li><li>Gestión de proyectos</li><li>Liderazgo</li><li>Cultura de mejora</li></ul>
+  <p><strong>Cómo responder:</strong> indique qué tanto describe cada afirmación la realidad actual de su organización, no cómo debería ser.</p>
+  <div class="scale" id="scaleLegend"></div>
+  <div class="actions"><span></span><button class="btn" id="start" type="button">Comenzar</button></div>
+</section>
+
+<style>
+.form{display:grid;gap:14px;margin-top:16px}.field{display:grid;gap:4px}.field label{font-size:14px;font-weight:500}
+.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px;width:100%}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px}.check input{margin-top:4px}
+.hint{font-size:13px;color:var(--muted)}
+</style>
+<section class="card" id="s-profile" hidden>
+  <h2>Sus datos</h2>
+  <p class="hint">Sirven para preparar su informe. No suman puntaje.</p>
+  <div class="form">
+    <div class="field"><label for="f-name">Nombre y apellido</label><input id="f-name" autocomplete="name" required></div>
+    <div class="field"><label for="f-email">Correo corporativo</label><input id="f-email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="f-phone">Teléfono (opcional)</label><input id="f-phone" type="tel" autocomplete="tel"></div>
+    <div class="field"><label for="f-company">Empresa o institución</label><input id="f-company" autocomplete="organization" required></div>
+    <div class="field"><label for="f-role">Cargo</label><select id="f-role" required><option value="">Seleccione</option><option>Dirección general</option><option>Gerencia</option><option>Jefatura o supervisión</option><option>Analista o especialista</option><option>Otro</option></select></div>
+    <div class="field"><label for="f-sector">Sector</label><select id="f-sector" required><option value="">Seleccione</option><option>Servicios</option><option>Comercio</option><option>Manufactura</option><option>Financiero</option><option>Tecnología</option><option>Sector público</option><option>Otro</option></select></div>
+    <div class="field"><label for="f-size">Número de colaboradores</label><select id="f-size" required><option value="">Seleccione</option><option>1 a 10</option><option>11 a 80</option><option>81 a 200</option><option>201 a 1,000</option><option>Más de 1,000</option></select></div>
+    <div class="field"><label for="f-scope">¿Qué evalúa?</label><select id="f-scope" required><option value="">Seleccione</option><option>Toda la organización</option><option>Un área específica</option></select></div>
+    <div class="field"><label for="f-challenge">Principal reto de su organización hoy (opcional)</label><textarea id="f-challenge" rows="2"></textarea></div>
+    <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <label class="check"><input type="checkbox" id="f-consent"><span>Autorizo a Almenara Consulting a usar mis respuestas para preparar mi informe y contactarme sobre el resultado.</span></label>
+  </div>
+  <p class="err" id="err-profile" role="alert"></p>
+  <div class="actions"><button class="btn ghost" type="button" data-back>Atrás</button><button class="btn" type="button" id="profileNext">Continuar</button></div>
+</section>
+
+<style>
+.dimhead{display:grid;gap:4px}.dimhead .hint{margin:0}
+.q{border-top:1px solid var(--line);padding:16px 0 4px;display:grid;gap:10px}.q:first-of-type{border-top:0}
+.q legend{font-weight:500;padding:0}.q fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+.opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:grid;place-items:center;gap:2px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:8px 4px;cursor:pointer;min-height:58px;font-size:12px;line-height:1.2;color:var(--muted)}
+.opt span b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.opt input:checked+span{border-color:var(--wine);background:var(--wine-soft);color:var(--ink)}.opt input:checked+span b{color:var(--wine)}
+.opt input:focus-visible+span{outline:2px solid var(--wine);outline-offset:2px}
+@media (max-width:480px){.opt span{font-size:10.5px;min-height:54px}}
+</style>
+<section class="card" id="s-dim" hidden>
+  <div class="dimhead"><p class="hint" id="dimCount"></p><h2 id="dimTitle"></h2></div>
+  <div id="questions"></div>
+  <div class="field" id="feedbackField" hidden style="margin-top:16px"><label for="f-feedback">Comentarios sobre la prueba (opcional): ¿alguna afirmación fue confusa o difícil de responder?</label><textarea id="f-feedback" rows="3"></textarea></div>
+  <p class="err" id="err-dim" role="alert"></p>
+  <div class="actions"><button class="btn ghost" type="button" data-back>Atrás</button><button class="btn" type="button" id="dimNext">Continuar</button></div>
+</section>
+
+<style>
+.result{display:grid;gap:20px}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:12px 14px}.kpi small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.kpi strong{font-family:var(--display);font-size:28px;font-variant-numeric:tabular-nums}
+.radar{width:100%;max-width:520px;margin:0 auto;display:block}
+.dims{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.dims td,.dims th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}.dims td:last-child,.dims th:last-child{text-align:right}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--wine-soft);color:var(--wine);margin-left:6px}
+.recos{display:grid;gap:14px;counter-reset:r;padding:0;margin:0;list-style:none}
+.recos li{border-left:3px solid var(--gold);padding:4px 0 4px 14px}.recos h3{font-size:18px}.recos p{margin:6px 0 0}.recos .svc{font-size:13px;color:var(--muted)}
+.sendbox textarea{width:100%;font:13px/1.45 ui-monospace,Menlo,monospace;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px}
+.ok{color:var(--good);font-size:14px;min-height:1em;margin:8px 0 0}
+</style>
+<section class="card result" id="s-result" hidden>
+  <div><p class="hint" id="resWho"></p><h2 id="resTitle">Su resultado</h2></div>
+  <div class="kpis">
+    <div class="kpi"><small>Índice global</small><strong id="resIndex">–</strong></div>
+    <div class="kpi"><small>Nivel de madurez</small><strong id="resLevel">–</strong></div>
+  </div>
+  <p id="resLevelText"></p>
+  <svg class="radar" id="radar" viewBox="0 0 520 420" role="img" aria-label="Gráfico de radar por dimensión"></svg>
+  <table class="dims"><thead><tr><th>Dimensión</th><th>Nivel</th><th>Puntaje (1 a 5)</th></tr></thead><tbody id="dimRows"></tbody></table>
+  <div><h2>Sus tres prioridades</h2><ol class="recos" id="recos"></ol></div>
+  <p class="hint">Este informe se genera con reglas fijas del modelo de madurez de Almenara. En la versión final, nuestro equipo lo revisa antes de enviarlo.</p>
+</section>
+
+<section class="card sendbox" id="s-send" hidden>
+  <h2>Sus respuestas</h2>
+  <p class="ok" id="sendMsg" role="status"></p>
+  <div id="copyBox" hidden>
+    <div class="actions"><span class="hint">Copie el resumen y péguelo en un correo o mensaje a quien le envió esta prueba.</span><button class="btn" type="button" id="copy">Copiar respuestas</button></div>
+    <p class="ok" id="copyMsg" role="status"></p>
+    <p class="hint" id="mailLine" hidden></p>
+    <textarea id="summary" rows="10" readonly aria-label="Resumen de respuestas"></textarea>
+  </div>
+</section>
+
+</div>
+<script>
+const SHEETS_URL = "https://script.google.com/macros/s/AKfycbzm61BExlhCfD-uzHaS7O328XlwIMZV5wfAJfRwSR-pD-rJPtPuDaJcCMsqnnG_9M1L/exec"; // Pegue aquí la URL de la aplicación web de Apps Script (termina en /exec)
+const RESULTS_EMAIL = ""; // Opcional: correo que se muestra si el envío automático falla
+const SCALE = [[1,"No existe","No se hace o no tenemos esto"],[2,"Informal","Se hace a veces, depende de la persona"],[3,"Definido","Está definido, pero no se cumple de forma consistente"],[4,"Consistente","Se cumple de forma consistente y se le da seguimiento"],[5,"Mejora continua","Se cumple, se mide y se mejora de forma regular"]];
+const DIMS = [
+ {id:"P",name:"Procesos",svc:"Mejora continua",q:["Los procesos clave de la organización están documentados y actualizados.","Cada proceso clave tiene un dueño responsable de su desempeño.","Las tareas se realizan de la misma forma sin importar quién las haga.","Se identifican y eliminan desperdicios: reprocesos, esperas y pasos innecesarios.","Los cambios a un proceso se prueban, documentan y comunican antes de aplicarse."],
+  reco:["Mapee los 3 a 5 procesos que más impactan al cliente, asígneles un dueño y documente cómo se hacen hoy. Sin un estándar no hay base para mejorar.","Haga que los estándares se cumplan: revise su uso en el día a día, simplifique los que no se siguen y mida reprocesos y tiempos de espera.","Ataque desperdicios con eventos de mejora (Kaizen) en los procesos de mayor volumen o costo, y mida el ahorro logrado."]},
+ {id:"K",name:"KPIs y datos",svc:"Medición y gestión de KPIs",q:["Existen indicadores (KPIs) definidos para los objetivos de la organización y de cada área.","Los datos de los indicadores son confiables y se obtienen sin gran esfuerzo manual.","Los indicadores se revisan con una frecuencia definida (diaria, semanal o mensual).","Las decisiones importantes se toman con base en datos, no solo en experiencia o intuición.","Cuando un indicador se desvía, se analiza la causa y se define una acción con responsable y fecha."],
+  reco:["Defina de 5 a 7 indicadores clave ligados a sus objetivos, con fórmula, fuente y responsable, y fije una línea base de partida.","Instale una rutina de revisión de indicadores con frecuencia fija y reduzca el trabajo manual para obtener los datos.","Pase de reportar a actuar: análisis de causa raíz para cada desviación relevante y planes de acción con seguimiento."]},
+ {id:"G",name:"Gestión de proyectos",svc:"Gestión de programas y proyectos",q:["Los proyectos se aprueban y priorizan con criterios claros (valor, costo, riesgo).","Cada proyecto tiene alcance, cronograma, responsables y presupuesto definidos.","Se da seguimiento periódico al avance, los riesgos y los problemas de cada proyecto.","Los proyectos se terminan en el tiempo y con el presupuesto acordados.","Al cerrar un proyecto se miden sus beneficios y se documentan las lecciones aprendidas."],
+  reco:["Cree un registro único de proyectos con alcance, responsable y fecha, y un criterio simple para priorizar cuáles se hacen.","Establezca un seguimiento quincenal de avance y riesgos, y una plantilla estándar para arrancar cada proyecto.","Mida los beneficios reales de cada proyecto al cerrarlo y use ese dato para priorizar la cartera siguiente."]},
+ {id:"L",name:"Liderazgo",svc:"Coaching y desarrollo de liderazgo",q:["Los líderes tienen rutinas de seguimiento con sus equipos (reuniones cortas, reuniones uno a uno).","Los líderes dan retroalimentación y acompañamiento (coaching) a sus colaboradores de forma regular.","Los objetivos de cada persona están alineados con los objetivos de la organización.","Existe un plan de formación para líderes y mandos medios.","Los líderes son evaluados también por cómo desarrollan a su equipo, no solo por sus resultados."],
+  reco:["Defina rutinas básicas para cada líder: una reunión corta diaria o semanal con su equipo y una reunión uno a uno al mes por colaborador.","Forme a los mandos medios en retroalimentación y coaching, y alinee los objetivos individuales con los del área.","Incluya el desarrollo del equipo en la evaluación de los líderes y forme líderes internos que acompañen a otros."]},
+ {id:"C",name:"Cultura de mejora",svc:"Mejora continua",q:["Los colaboradores proponen mejoras y existe un canal para hacerlo.","Las propuestas de mejora se evalúan y se da respuesta a quien las hizo.","Los problemas se tratan como oportunidades de aprendizaje, no como búsqueda de culpables.","Se usan métodos estructurados para resolver problemas (por ejemplo PDCA, A3 o 5 porqués).","Las mejoras logradas se reconocen y se comparten entre áreas."],
+  reco:["Abra un canal simple para que los colaboradores propongan mejoras y responda a cada propuesta en un plazo definido.","Capacite a los equipos en un método estándar de solución de problemas (PDCA o A3) y aplíquelo en problemas reales.","Reconozca y comparta las mejoras entre áreas, y mida cuántas se implementan y qué impacto tienen."]}
+];
+const LEVELS = [{n:1,name:"Inicial",min:1.0,text:"Las prácticas no existen o dependen de personas específicas."},{n:2,name:"En desarrollo",min:1.8,text:"Hay esfuerzos aislados, sin estándar ni seguimiento."},{n:3,name:"Definido",min:2.6,text:"Las prácticas están definidas, pero no se cumplen de forma consistente."},{n:4,name:"Gestionado",min:3.4,text:"Las prácticas se cumplen, se miden y se les da seguimiento."},{n:5,name:"Optimizado",min:4.2,text:"La mejora es parte de la forma de trabajar y se sostiene sola."}];
+const TIE_ORDER = ["K","P","G","C","L"];
+const answers = {}; let step = 0; const startedAt = Date.now();
+const $ = id => document.getElementById(id);
+const r1 = v => Math.round(v * 10) / 10;
+const levelOf = v => LEVELS.filter(l => r1(v) >= l.min).at(-1);
+const steps = ["intro","profile","dim0","dim1","dim2","dim3","dim4","result"];
+
+$("scaleLegend").append(...SCALE.map(([v,l,d]) => { const el = document.createElement("div"); el.innerHTML = `<b>${v}</b><span><strong>${l}:</strong> ${d}</span>`; return el; }));
+
+function show(){
+  const s = steps[step];
+  ["s-intro","s-profile","s-dim","s-result","s-send"].forEach(id => $(id).hidden = true);
+  if (s === "intro") $("s-intro").hidden = false;
+  else if (s === "profile") $("s-profile").hidden = false;
+  else if (s === "result") { $("s-result").hidden = false; $("s-send").hidden = false; renderResult(); }
+  else renderDim(Number(s.slice(3)));
+  $("bar").style.width = `${Math.round(step / (steps.length - 1) * 100)}%`;
+  $("steplabel").textContent = s === "intro" ? "Inicio" : s === "profile" ? "Paso 1 de 6 · Sus datos" : s === "result" ? "Resultado" : `Paso ${Number(s.slice(3)) + 2} de 6 · ${DIMS[Number(s.slice(3))].name}`;
+  window.scrollTo({top:0});
+}
+
+function renderDim(i){
+  const d = DIMS[i]; $("s-dim").hidden = false; $("err-dim").textContent = ""; $("feedbackField").hidden = i !== DIMS.length - 1;
+  $("dimNext").textContent = i === DIMS.length - 1 ? "Ver mi resultado" : "Continuar";
+  $("dimCount").textContent = `Dimensión ${i + 1} de 5`; $("dimTitle").textContent = d.name;
+  const box = $("questions"); box.innerHTML = "";
+  d.q.forEach((text, k) => {
+    const qid = `${d.id}${k + 1}`; const wrap = document.createElement("div"); wrap.className = "q";
+    const fs = document.createElement("fieldset"); const lg = document.createElement("legend"); lg.textContent = `${k + 1}. ${text}`; fs.append(lg);
+    const opts = document.createElement("div"); opts.className = "opts";
+    SCALE.forEach(([v, label]) => {
+      const lab = document.createElement("label"); lab.className = "opt";
+      const inp = document.createElement("input"); inp.type = "radio"; inp.name = qid; inp.id = `${qid}-${v}`; inp.value = v; if (answers[qid] === v) inp.checked = true;
+      inp.addEventListener("change", () => { answers[qid] = v; });
+      const sp = document.createElement("span"); sp.innerHTML = `<b>${v}</b>${label}`;
+      lab.append(inp, sp); opts.append(lab);
+    });
+    fs.append(opts); wrap.append(fs); box.append(wrap);
+  });
+}
+
+$("start").addEventListener("click", () => { step = 1; show(); });
+document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => { step = Math.max(0, step - 1); show(); }));
+$("profileNext").addEventListener("click", () => {
+  const req = ["f-name","f-email","f-company","f-role","f-sector","f-size","f-scope"];
+  const missing = req.filter(id => !$(id).value.trim());
+  if (missing.length) { $("err-profile").textContent = "Complete los campos obligatorios para continuar."; $(missing[0]).focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("f-email").value.trim())) { $("err-profile").textContent = "Revise el correo: parece incompleto."; $("f-email").focus(); return; }
+  if (!$("f-consent").checked) { $("err-profile").textContent = "Marque la autorización para poder preparar su informe."; return; }
+  $("err-profile").textContent = ""; step = 2; show();
+});
+$("dimNext").addEventListener("click", () => {
+  const d = DIMS[Number(steps[step].slice(3))];
+  const missing = d.q.map((_, k) => `${d.id}${k + 1}`).filter(id => !answers[id]);
+  if (missing.length) { $("err-dim").textContent = `Falta responder ${missing.length === 1 ? "1 afirmación" : missing.length + " afirmaciones"}.`; return; }
+  step += 1; show();
+});
+
+function compute(){
+  const dims = DIMS.map(d => { const vals = d.q.map((_, k) => answers[`${d.id}${k + 1}`]); const avg = vals.reduce((a, b) => a + b, 0) / vals.length; const minV = Math.min(...vals); const lowK = vals.indexOf(minV); return {...d, avg, minV, lowQ: d.q.at(lowK), level: levelOf(avg)}; });
+  const avg = dims.reduce((s, d) => s + d.avg, 0) / dims.length;
+  const level = levelOf(avg); const index = Math.round((avg - 1) / 4 * 100);
+  const sorted = [...dims].sort((a, b) => r1(a.avg) - r1(b.avg) || a.minV - b.minV || TIE_ORDER.indexOf(a.id) - TIE_ORDER.indexOf(b.id));
+  const allTop = dims.every(d => d.level.n === 5);
+  return {dims, avg, level, index, top3: sorted.slice(0, 3), allTop};
+}
+
+function renderResult(){
+  const res = compute(); const name = $("f-name").value.trim(), company = $("f-company").value.trim();
+  $("resWho").textContent = `${name} · ${company}`;
+  $("resIndex").textContent = `${res.index}/100`;
+  $("resLevel").textContent = `${res.level.n} · ${res.level.name}`;
+  $("resLevelText").textContent = `Su organización está en el nivel ${res.level.n}, ${res.level.name}: ${res.level.text.charAt(0).toLowerCase() + res.level.text.slice(1)}`;
+  const tb = $("dimRows"); tb.innerHTML = "";
+  res.dims.forEach(d => { const tr = document.createElement("tr"); const critical = d.level.n <= res.level.n - 2;
+    const td1 = document.createElement("td"); td1.textContent = d.name; if (critical) { const p = document.createElement("span"); p.className = "pill"; p.textContent = "Brecha crítica"; td1.append(p); }
+    const td2 = document.createElement("td"); td2.textContent = `${d.level.n} · ${d.level.name}`;
+    const td3 = document.createElement("td"); td3.textContent = r1(d.avg).toFixed(1);
+    tr.append(td1, td2, td3); tb.append(tr); });
+  drawRadar(res);
+  const ol = $("recos"); ol.innerHTML = "";
+  const items = res.allTop
+    ? [["Sostener el resultado","Programe auditorías internas periódicas para que las prácticas no se deterioren.","Mejora continua"],["Compararse con los mejores","Compare sus indicadores con referentes de su sector para encontrar el siguiente nivel.","Medición y gestión de KPIs"],["Formar facilitadores internos","Forme personas que acompañen la mejora en cada área sin depender de apoyo externo.","Coaching y desarrollo de liderazgo"]]
+    : res.top3.map(d => { const band = d.level.n <= 2 ? 0 : d.level.n === 3 ? 1 : 2; return [`${d.name} (nivel ${d.level.n})`, `${d.reco.at(band)} Su respuesta más baja en esta dimensión fue: «${d.lowQ}»`, d.svc]; });
+  items.forEach(([t, body, svc]) => { const li = document.createElement("li"); const h = document.createElement("h3"); h.textContent = t; const p = document.createElement("p"); p.textContent = body; const s = document.createElement("p"); s.className = "svc"; s.textContent = `Servicio relacionado: ${svc}`; li.append(h, p, s); ol.append(li); });
+  buildSummary(res);
+  sendToSheet(res);
+}
+
+function drawRadar(res){
+  const svg = $("radar"); const NS = "http://www.w3.org/2000/svg"; svg.innerHTML = "";
+  const cx = 260, cy = 215, R = 140; const ang = i => (-90 + i * 72) * Math.PI / 180;
+  const pt = (i, v) => [cx + v / 5 * R * Math.cos(ang(i)), cy + v / 5 * R * Math.sin(ang(i))];
+  const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); if (text !== undefined) e.textContent = text; svg.append(e); return e; };
+  const style = getComputedStyle(document.documentElement); const c = n => style.getPropertyValue(n).trim();
+  [1,2,3,4,5].forEach(v => el("polygon", {points: res.dims.map((_, i) => pt(i, v).join(",")).join(" "), fill:"none", stroke:c("--line")}));
+  res.dims.forEach((_, i) => { const [x, y] = pt(i, 5); el("line", {x1:cx, y1:cy, x2:x, y2:y, stroke:c("--line")}); });
+  [1,2,3,4,5].forEach(v => el("text", {x:cx - 6, y:pt(0, v)[1] + 4, "text-anchor":"end", "font-size":11, fill:c("--muted")}, v));
+  el("polygon", {points: res.dims.map((_, i) => pt(i, res.avg).join(",")).join(" "), fill:"none", stroke:c("--muted"), "stroke-dasharray":"4 4"});
+  el("polygon", {points: res.dims.map((d, i) => pt(i, d.avg).join(",")).join(" "), fill:c("--wine"), "fill-opacity":0.15, stroke:c("--wine"), "stroke-width":2});
+  res.dims.forEach((d, i) => { const [x, y] = pt(i, d.avg); el("circle", {cx:x, cy:y, r:4.5, fill:c("--wine")});
+    const lx = cx + (R + 22) * Math.cos(ang(i)), ly = cy + (R + 22) * Math.sin(ang(i)); const cos = Math.cos(ang(i)); const anchor = cos > 0.3 ? "start" : cos < -0.3 ? "end" : "middle";
+    el("text", {x:lx, y:ly - 5, "text-anchor":anchor, "font-size":14, "font-weight":600, fill:c("--ink")}, d.name);
+    el("text", {x:lx, y:ly + 12, "text-anchor":anchor, "font-size":12.5, fill:c("--muted")}, `${r1(d.avg).toFixed(1)} · Nivel ${d.level.n}`); });
+  el("line", {x1:20, x2:44, y1:404, y2:404, stroke:c("--muted"), "stroke-dasharray":"4 4"});
+  el("text", {x:52, y:408, "font-size":12, fill:c("--muted")}, `Promedio global (${r1(res.avg).toFixed(1)})`);
+}
+
+function buildSummary(res){
+  const mins = Math.max(1, Math.round((Date.now() - startedAt) / 60000));
+  const lines = ["AUTOEVALUACIÓN ALMENARA (PRUEBA)", `Fecha: ${new Date().toLocaleDateString("es-GT")}`, `Duración aproximada: ${mins} min`, "",
+    `Nombre: ${$("f-name").value.trim()}`, `Correo: ${$("f-email").value.trim()}`, `Teléfono: ${$("f-phone").value.trim() || "-"}`, `Empresa: ${$("f-company").value.trim()}`,
+    `Cargo: ${$("f-role").value}`, `Sector: ${$("f-sector").value}`, `Colaboradores: ${$("f-size").value}`, `Evalúa: ${$("f-scope").value}`, `Reto: ${$("f-challenge").value.trim() || "-"}`, "",
+    "RESPUESTAS", ...DIMS.map(d => `${d.name}: ${d.q.map((_, k) => `${d.id}${k + 1}=${answers[`${d.id}${k + 1}`]}`).join(" ")}`), "",
+    "RESULTADO", `Índice global: ${res.index}/100 · Nivel ${res.level.n} ${res.level.name}`, ...res.dims.map(d => `${d.name}: ${r1(d.avg).toFixed(1)} (nivel ${d.level.n})`),
+    `Prioridades: ${res.allTop ? "todas en nivel 5" : res.top3.map(d => d.name).join(", ")}`, "", `Comentarios: ${$("f-feedback").value.trim() || "-"}`];
+  $("summary").value = lines.join("\n");
+}
+let sent = false;
+async function sendToSheet(res){
+  if (sent) return;
+  const showCopy = msg => { $("sendMsg").textContent = msg; $("copyBox").hidden = false; };
+  if (!SHEETS_URL) { showCopy(""); return; }
+  const payload = {Fecha:new Date().toLocaleString("es-GT"), Duracion_min:Math.max(1, Math.round((Date.now() - startedAt) / 60000)),
+    Nombre:$("f-name").value.trim(), Correo:$("f-email").value.trim(), Telefono:$("f-phone").value.trim(), Empresa:$("f-company").value.trim(),
+    Cargo:$("f-role").value, Sector:$("f-sector").value, Colaboradores:$("f-size").value, Evalua:$("f-scope").value, Reto:$("f-challenge").value.trim(),
+    Indice:res.index, Nivel:`${res.level.n} ${res.level.name}`, Prioridades:res.allTop ? "Todas en nivel 5" : res.top3.map(d => d.name).join(", "),
+    Comentarios:$("f-feedback").value.trim(), website:$("f-website").value};
+  Object.assign(payload, answers);
+  const keys = {P:"Procesos",K:"KPIs",G:"Proyectos",L:"Liderazgo",C:"Cultura"};
+  res.dims.forEach(d => { payload[keys[d.id]] = r1(d.avg); });
+  $("sendMsg").textContent = "Enviando sus respuestas…";
+  try {
+    await fetch(SHEETS_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload)});
+    sent = true; $("sendMsg").textContent = "Listo: sus respuestas llegaron a Almenara Consulting. Gracias por participar.";
+  } catch (e) {
+    showCopy("No pudimos enviar sus respuestas automáticamente. Cópielas y envíelas a quien le compartió esta prueba.");
+  }
+}
+$("copy").addEventListener("click", async () => {
+  buildSummary(compute());
+  try { await navigator.clipboard.writeText($("summary").value); $("copyMsg").textContent = "Copiado. Péguelo en un correo o mensaje."; }
+  catch (e) { $("summary").focus(); $("summary").select(); $("copyMsg").textContent = "No se pudo copiar automáticamente: el texto quedó seleccionado, cópielo manualmente."; }
+});
+if (RESULTS_EMAIL) { const ml = $("mailLine"); ml.hidden = false; ml.textContent = `También puede enviarlo a ${RESULTS_EMAIL}`; }
+show();
+</script>
+</body>
+</html>
