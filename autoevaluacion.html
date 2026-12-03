@@ -12,7 +12,7 @@
 :root{--bg:#f4f0e8;--surface:#ffffff;--ink:#2a1a1f;--muted:#6e6266;--line:#e4dcd0;--wine:#5c1a2b;--wine-soft:#f2e6e3;--gold:#b08a43;--band:#3d141f;--good:#2f6b4f;--display:"Space Grotesk",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1215;--surface:#271a1e;--ink:#f1ebe3;--muted:#b3a6a2;--line:#3d2a2f;--wine:#e0a3b0;--wine-soft:#3a2229;--gold:#d4b06a;--band:#2a0e16;--good:#7cc3a0;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#1c1215;--surface:#271a1e;--ink:#f1ebe3;--muted:#b3a6a2;--line:#3d2a2f;--wine:#e0a3b0;--wine-soft:#3a2229;--gold:#d4b06a;--band:#2a0e16;--good:#7cc3a0;color-scheme:dark}
-*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+[hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
 h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
 .wrap{max-width:720px;margin:0 auto;padding:24px 16px 64px;display:grid;gap:20px}.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px}
@@ -25,7 +25,7 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
 <style>
 .brand{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--band);color:#f4f0e8;border-radius:10px;padding:18px 22px}
 .mark{display:flex;align-items:center;gap:12px}
-.mark svg{width:46px;height:34px;flex:none}
+.mark svg{width:42px;height:36px;flex:none}
 .word{display:grid;line-height:1}.word b{font-family:var(--display);font-size:26px;font-weight:700;letter-spacing:-.01em}
 .word small{font-size:10px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;opacity:.75;margin-top:5px}
 .brand .tag{background:rgba(201,163,90,.16);color:#d9bb7c}
@@ -34,7 +34,7 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
 .steplabel{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 </style>
 <header class="brand">
-  <div class="mark"><svg viewBox="0 0 64 48" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="8" y1="40" x2="60" y2="4"><stop offset=".4" stop-color="#efe6d6"/><stop offset="1" stop-color="#c9a35a"/></linearGradient></defs><path fill="url(#lg)" fill-rule="evenodd" d="M20 13a15 15 0 1 1 0 30a15 15 0 1 1 0-30zM19 22.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13z"/><path fill="url(#lg)" d="M15 14C27 7 44 3.5 61 3C50 9 42 17 34.6 26C33 20 27 14.5 15 14z"/></svg><span class="word"><b>Almenara</b><small>Consultores</small></span></div>
+  <div class="mark"><svg viewBox="50 40 400 345" aria-hidden="true"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="170" y1="280" x2="432" y2="58"><stop offset=".3" stop-color="#ece3d3"/><stop offset="1" stop-color="#c9a35a"/></linearGradient></defs><path fill="url(#lg)" fill-rule="evenodd" d="M302 202A125 125 0 1 1 163 122C240 106 365 104 432 58C398 100 345 140 302 202zM183 178a65 65 0 1 0 0 130a65 65 0 1 0 0-130z"/></svg><span class="word"><b>Almenara</b><small>Consulting</small></span></div>
   <span class="tag">Versión de prueba</span>
 </header>
 <div>
@@ -48,6 +48,7 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
 .actions{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:20px}
 .btn{border:1px solid var(--wine);background:var(--wine);color:#fff;border-radius:8px;padding:10px 20px;font-weight:600;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--wine)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{margin:18px 0 0;padding:10px 14px;border-left:3px solid var(--gold);background:var(--wine-soft);border-radius:0 8px 8px 0;font-size:14px}
 .err{color:#b3261e;font-size:14px;margin:12px 0 0;min-height:1em}
 </style>
 <section class="card intro" id="s-intro">
@@ -56,6 +57,7 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
   <ul><li>Procesos</li><li>KPIs y datos</li><li>Gestión de proyectos</li><li>Liderazgo</li><li>Cultura de mejora</li></ul>
   <p><strong>Cómo responder:</strong> indique qué tanto describe cada afirmación la realidad actual de su organización, no cómo debería ser.</p>
   <div class="scale" id="scaleLegend"></div>
+  <p class="note">Sus resultados aparecerán en esta misma página al responder la última pregunta.</p>
   <div class="actions"><span></span><button class="btn" id="start" type="button">Comenzar</button></div>
 </section>
 
@@ -71,7 +73,7 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
   <div class="form">
     <div class="field"><label for="f-name">Nombre y apellido</label><input id="f-name" autocomplete="name" required></div>
     <div class="field"><label for="f-email">Correo corporativo</label><input id="f-email" type="email" autocomplete="email" required></div>
-    <div class="field"><label for="f-phone">Teléfono (opcional)</label><input id="f-phone" type="tel" autocomplete="tel"></div>
+    <div class="field"><label for="f-phone">Teléfono (opcional)</label><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel"></div>
     <div class="field"><label for="f-company">Empresa o institución</label><input id="f-company" autocomplete="organization" required></div>
     <div class="field"><label for="f-role">Cargo</label><select id="f-role" required><option value="">Seleccione</option><option>Dirección general</option><option>Gerencia</option><option>Jefatura o supervisión</option><option>Analista o especialista</option><option>Otro</option></select></div>
     <div class="field"><label for="f-sector">Sector</label><select id="f-sector" required><option value="">Seleccione</option><option>Servicios</option><option>Comercio</option><option>Manufactura</option><option>Financiero</option><option>Tecnología</option><option>Sector público</option><option>Otro</option></select></div>
@@ -208,6 +210,7 @@ $("profileNext").addEventListener("click", () => {
   const missing = req.filter(id => !$(id).value.trim());
   if (missing.length) { $("err-profile").textContent = "Complete los campos obligatorios para continuar."; $(missing[0]).focus(); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("f-email").value.trim())) { $("err-profile").textContent = "Revise el correo: parece incompleto."; $("f-email").focus(); return; }
+  if ($("f-phone").value.trim() && $("f-phone").value.replace(/\D/g,"").length < 8) { $("err-profile").textContent = "Revise el teléfono: debe tener al menos 8 dígitos."; $("f-phone").focus(); return; }
   if (!$("f-consent").checked) { $("err-profile").textContent = "Marque la autorización para poder preparar su informe."; return; }
   $("err-profile").textContent = ""; step = 2; show();
 });
