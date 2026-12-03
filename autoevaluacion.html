@@ -124,7 +124,7 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
     <div class="kpi"><small>Nivel de madurez</small><strong id="resLevel">–</strong></div>
   </div>
   <p id="resLevelText"></p>
-  <svg class="radar" id="radar" viewBox="0 0 520 420" role="img" aria-label="Gráfico de radar por dimensión"></svg>
+  <svg class="radar" id="radar" viewBox="-60 0 640 420" role="img" aria-label="Gráfico de radar por dimensión"></svg>
   <table class="dims"><thead><tr><th>Dimensión</th><th>Nivel</th><th>Puntaje (1 a 5)</th></tr></thead><tbody id="dimRows"></tbody></table>
   <div><h2>Sus tres prioridades</h2><ol class="recos" id="recos"></ol></div>
   <p class="hint">Este informe se genera con reglas fijas del modelo de madurez de Almenara. En la versión final, nuestro equipo lo revisa antes de enviarlo.</p>
@@ -139,6 +139,7 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
     <p class="hint" id="mailLine" hidden></p>
     <textarea id="summary" rows="10" readonly aria-label="Resumen de respuestas"></textarea>
   </div>
+  <div class="actions"><span></span><button class="btn ghost" type="button" onclick="window.scrollTo(0,0);location.reload()">Volver al inicio</button></div>
 </section>
 
 </div>
